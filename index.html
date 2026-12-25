@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="om">
 <head>
   <meta charset="UTF-8">
-  <title>Pirofaayilii Humna Namaa - Kalaandara Itoophiyaa (EC)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -10,12 +11,145 @@
       background: #f5f7fa;
       color: #1f2937;
     }
-    /* Fuula Login Duraa */
+
+    /* =====================================
+       0. SPLASH SCREEN (OSO LOGIN HIN BANAMIIN)
+    ===================================== */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1E3A8A 55%, #172554 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 16px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-card {
+      width: 100%;
+      max-width: 450px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .splash-header {
+      background: linear-gradient(180deg, #0a1f6d 0%, #1E3A8A 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 4px solid #16a34a;
+    }
+    .splash-logo-ring {
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 14px auto;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .splash-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .splash-header h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: 0.3px;
+    }
+    .splash-header p {
+      margin: 7px 0 0 0;
+      font-size: 12px;
+      color: #fde68a;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+    .splash-body {
+      padding: 24px 22px;
+    }
+    .splash-welcome {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+    .splash-sub {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .splash-spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid #e2e8f0;
+      border-top: 4px solid #1E3A8A;
+      border-radius: 50%;
+      margin: 0 auto 16px auto;
+      animation: splash-spin 0.9s linear infinite;
+    }
+    @keyframes splash-spin {
+      to { transform: rotate(360deg); }
+    }
+    .splash-progress-box {
+      background: #eff6ff;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+    }
+    .splash-progress-label {
+      font-size: 12px;
+      font-weight: bold;
+      color: #1E3A8A;
+      margin-bottom: 7px;
+    }
+    .splash-track {
+      width: 100%;
+      height: 7px;
+      background: #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .splash-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #1E3A8A, #16a34a);
+      animation: splash-fill-anim 3s ease-in-out forwards;
+    }
+    @keyframes splash-fill-anim {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .splash-footer {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    /* =====================================
+       1. FUULA LOGIN DURAA
+    ===================================== */
     #loginGate {
       position: fixed;
       inset: 0;
       background: #e2e8f0;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       z-index: 9999;
@@ -24,16 +158,48 @@
     .login-card {
       background: #ffffff;
       width: 100%;
-      max-width: 400px;
-      padding: 28px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+      max-width: 430px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
       border-top: 5px solid #1a56db;
     }
-    .login-card h2 {
-      margin: 0 0 6px 0;
-      font-size: 21px;
-      color: #0f172a;
+    .login-banner {
+      background: linear-gradient(180deg, #0a1f6d 0%, #1E3A8A 100%);
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid #16a34a;
+    }
+    .login-logo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 10px auto;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #F59E0B;
+      overflow: hidden;
+      padding: 3px;
+    }
+    .login-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .login-banner h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .login-banner p {
+      margin: 5px 0 0 0;
+      font-size: 12px;
+      color: #fde68a;
+      font-weight: bold;
+    }
+    .login-form-wrap {
+      padding: 22px 26px 26px 26px;
     }
     .login-sub {
       font-size: 13px;
@@ -51,11 +217,11 @@
       font-weight: bold;
       word-break: break-word;
     }
+
     /* Sirna Guutuu */
     #appContent {
       display: none;
     }
-    /* Barreeffama Mirga irraa gara Bitaatti Deemu */
     .welcome-banner {
       width: 100%;
       overflow: hidden;
@@ -80,12 +246,8 @@
       animation-play-state: paused;
     }
     @keyframes scroll-left {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-100%);
-      }
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
     }
     .container {
       max-width: 1380px;
@@ -110,11 +272,11 @@
       gap: 16px;
     }
     .logo-preview {
-      width: 72px;
-      height: 72px;
+      width: 74px;
+      height: 74px;
       object-fit: contain;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      border: 2px solid #1E3A8A;
       background: #f8fafc;
       display: flex;
       align-items: center;
@@ -123,11 +285,13 @@
       color: #64748b;
       text-align: center;
       overflow: hidden;
+      padding: 3px;
     }
     .logo-preview img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      border-radius: 50%;
     }
     .brand-text h1 {
       margin: 0;
@@ -163,9 +327,7 @@
       border-radius: 8px;
       margin-bottom: 18px;
     }
-    h2, h3 {
-      margin-top: 0;
-    }
+    h2, h3 { margin-top: 0; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -179,9 +341,7 @@
       grid-column: span 2;
     }
     @media (max-width: 700px) {
-      .group-card {
-        grid-column: span 1;
-      }
+      .group-card { grid-column: span 1; }
     }
     .group-title {
       font-size: 13px;
@@ -214,9 +374,7 @@
       font-weight: bold;
       font-size: 13px;
     }
-    .group-card label {
-      margin-top: 0;
-    }
+    .group-card label { margin-top: 0; }
     input, select, button {
       width: 100%;
       padding: 9px;
@@ -315,9 +473,7 @@
       max-width: 340px;
       margin-top: 0;
     }
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
       border-collapse: collapse;
@@ -329,7 +485,6 @@
       padding: 8px;
       text-align: left;
     }
-    /* Mata duree gabatee halluu 1ffaa: Cuquliisa Gadi-fagoo (#1E3A8A) fi Adii (#FFFFFF) */
     th {
       background: #1E3A8A;
       color: #FFFFFF;
@@ -341,9 +496,7 @@
       text-align: center;
       font-weight: bold;
     }
-    tr:nth-child(even) td {
-      background-color: #f8fafc;
-    }
+    tr:nth-child(even) td { background-color: #f8fafc; }
     .empty {
       text-align: center;
       color: #64748b;
@@ -386,7 +539,7 @@
       font-weight: bold;
     }
     @media print {
-      .no-print, #loginGate, .welcome-banner {
+      .no-print, #loginGate, #splashScreen, .welcome-banner {
         display: none !important;
       }
       body {
@@ -408,42 +561,74 @@
 </head>
 <body>
 
-  <!-- 1. FUULA LOGIN (FIREBASE AUTH) -->
+  <!-- 0. SPLASH SCREEN -->
+  <div id="splashScreen">
+    <div class="splash-card">
+      <div class="splash-header">
+        <div class="splash-logo-ring">
+          <img id="splashLogoImg" src="Loogoo.jpg" alt="Loogoo Waajjiraa" onerror="this.dataset.failed='1'; this.style.display='none';">
+        </div>
+        <h1 id="splashOfficeName">Waajjira Abbaa Alangaa Aanaa Saasiggaa</h1>
+        <p id="splashAppName">PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA</p>
+      </div>
+      <div class="splash-body">
+        <div class="splash-welcome">PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA</div>
+        <div class="splash-sub">Simatamaa jira... (Loading...)</div>
+        <div class="splash-spinner"></div>
+        <div class="splash-progress-box">
+          <div class="splash-progress-label">Gara Seensaa (Login) Deemaa jira...</div>
+          <div class="splash-track">
+            <div class="splash-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="secondary" style="margin-top:12px;" onclick="forceCloseSplash()">Darbi (Skip)</button>
+      </div>
+    </div>
+    <div class="splash-footer">&copy; Waajjira Abbaa Alangaa Aanaa Saasiggaa</div>
+  </div>
+
+  <!-- 1. FUULA LOGIN -->
   <div id="loginGate">
     <div class="login-card">
-      <h2>Seensa Sirnaa (Login)</h2>
-      <div class="login-sub">Pirofaayilii humna namaa waajjiraa seenuuf Email fi Password galchi.</div>
+      <div class="login-banner">
+        <div class="login-logo">
+          <img id="loginLogoImg" src="Loogoo.jpg" alt="Loogoo Waajjiraa" onerror="this.dataset.failed='1'; this.style.display='none';">
+        </div>
+        <h2 id="loginOfficeName">Waajjira Abbaa Alangaa Aanaa Saasiggaa</h2>
+        <p>PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA</p>
+      </div>
+      <div class="login-form-wrap">
+        <div class="login-sub">Pirofaayilii humna namaa waajjiraa seenuuf Email fi Password galchi.</div>
 
-      <form id="loginForm" onsubmit="submitLogin(event)">
-        <label>Email</label>
-        <input type="email" id="authEmail" placeholder="Fkn: hirkooturaa8@gmail.com" required autocomplete="username">
+        <form id="loginForm" onsubmit="submitLogin(event)">
+          <label>Email</label>
+          <input type="email" id="authEmail" placeholder="Fkn: hirkooturaa8@gmail.com" required autocomplete="username">
 
-        <label>Password</label>
-        <input type="password" id="authPass" placeholder="Password galchi" required autocomplete="current-password">
+          <label>Password</label>
+          <input type="password" id="authPass" placeholder="Password galchi" required autocomplete="current-password">
 
-        <button type="submit" class="primary" id="loginSubmitBtn">Seeni (Login)</button>
-        <div class="login-err" id="authError">Email ykn Password dogoggora dha!</div>
-      </form>
+          <button type="submit" class="primary" id="loginSubmitBtn">Seeni (Login)</button>
+          <div class="login-err" id="authError">Email ykn Password dogoggora dha!</div>
+        </form>
+      </div>
     </div>
   </div>
 
   <!-- 2. SIRNA GUUTUU -->
   <div id="appContent">
     <div class="container">
-      <!-- Barreeffama Mirga irraa gara Bitaatti Deemu -->
       <div class="welcome-banner">
         <div class="welcome-text">
-          ★ BAGA NAGAAN GARA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA DHUFTAN ★
+          ★ PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA ★
         </div>
       </div>
 
-      <!-- Mata-duree fi Loogoo Waajjirichaa -->
       <div class="header-box">
         <div class="brand">
           <div class="logo-preview" id="logoDisplay">Loogoo</div>
           <div class="brand-text">
-            <h1 id="officeNameDisplay">Maqaa Waajjirichaa</h1>
-            <p id="appNameDisplay">Sirna Pirofaayilii Humna Namaa fi Shallaggii Muuxannoo</p>
+            <h1 id="officeNameDisplay">Waajjira Abbaa Alangaa Aanaa Saasiggaa</h1>
+            <p id="appNameDisplay">PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA</p>
           </div>
         </div>
         <div class="btn-row no-print">
@@ -454,11 +639,9 @@
         </div>
       </div>
 
-      <!-- Hojjettoota Waajjiraa (Users) Kuusuu fi Bulchuu (ADMIN QOFA) -->
       <div class="panel-box no-print admin-only" id="usersPanel">
         <h3>Galmee Hojjettoota Waajjiraa (User & Password)</h3>
-        <div class="hint">Hojjettoota waajjira keessanii hedduu as irratti galmeessitee ol kaa'uu dandeessa. (User Name irratti Email hojjetaa galchi).</div>
-
+        <div class="hint">Hojjettoota waajjira keessanii hedduu as irratti galmeessitee ol kaa'uu dandeessa.</div>
         <div class="grid">
           <div>
             <label>Maqaa Guutuu Hojjetaa Waajjiraa</label>
@@ -480,12 +663,10 @@
             </select>
           </div>
         </div>
-
         <div class="btn-row" style="margin-top:12px;">
           <button class="primary" style="margin-top:0; width:auto; padding:9px 18px;" onclick="addSystemUser()">Hojjetaa Waajjiraa Galmeessi</button>
           <button class="secondary" onclick="togglePanel('usersPanel')">Cufi</button>
         </div>
-
         <div class="table-wrap" style="margin-top:14px;">
           <table>
             <thead>
@@ -502,17 +683,16 @@
         </div>
       </div>
 
-      <!-- Qindaa'ina Loogoo fi Maqaa Waajjiraa (ADMIN QOFA) -->
       <div class="panel-box no-print admin-only" id="settingsPanel">
         <h3>Qindaa'ina Waajjiraa fi Moosaajii</h3>
         <div class="grid">
           <div>
             <label>Maqaa Waajjirichaa</label>
-            <input type="text" id="officeNameInput" placeholder="Fkn: Waajjira Abbaa Alangaa...">
+            <input type="text" id="officeNameInput" placeholder="Fkn: Waajjira Abbaa Alangaa Aanaa Saasiggaa">
           </div>
           <div>
             <label>Maqaa Moosaajii / Sirnichaa</label>
-            <input type="text" id="appNameInput" placeholder="Fkn: Sirna Pirofaayilii Humna Namaa">
+            <input type="text" id="appNameInput" placeholder="Fkn: PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA">
           </div>
           <div>
             <label>Loogoo Waajjirichaa (Suuraa Filadhu)</label>
@@ -527,17 +707,14 @@
         </div>
       </div>
 
-      <!-- UNKA PIROFAAYILII HOJJETAA (ADMIN QOFA) -->
       <div class="box no-print admin-only" id="employeeFormBox">
         <h2 id="formTitle">Unka Pirofaayilii Hojjetaa fi Muuxannoo Hojii (EC)</h2>
         <p class="hint" id="todayEcBanner">Guyyaa har'aa (EC) herregamaa jira...</p>
-
         <div class="grid">
           <div>
             <label>1. Maqaa Guutuu</label>
             <input type="text" id="fullName" placeholder="Fkn: Gammadaa Tolosaa">
           </div>
-
           <div>
             <label>2. Saala</label>
             <select id="gender">
@@ -546,7 +723,6 @@
               <option value="Dubara">Dubara</option>
             </select>
           </div>
-
           <div class="group-card">
             <div class="group-title">3. Bakka Dhalootaa</div>
             <div class="sub-grid-3">
@@ -564,7 +740,6 @@
               </div>
             </div>
           </div>
-
           <div>
             <label>4. Bara Dhalootaa (EC)</label>
             <div class="ec-date-row">
@@ -572,9 +747,7 @@
               <select id="birthMonth" class="ec-month"></select>
               <input type="number" id="birthYear" class="ec-year" placeholder="Waggaa" min="1900" max="2100">
             </div>
-            <div class="hint">Guyyaa / Ji'a / Waggaa (Fkn: 11/10/1978)</div>
           </div>
-
           <div>
             <label>5. Sadarkaa Barnootaa</label>
             <select id="educationLevel">
@@ -594,37 +767,30 @@
               <option value="Level IV">Level IV</option>
             </select>
           </div>
-
           <div>
             <label>6. Gosa Barnootaa</label>
             <input type="text" id="fieldOfStudy" placeholder="Fkn: Seera / Bulchiinsa / IT / Herrega">
           </div>
-
           <div>
             <label>7. Lakk. Sooromaa</label>
             <input type="text" id="pensionNo" placeholder="Fkn: PEN-123456">
           </div>
-
           <div>
             <label>8. Lakk. Eenyummaa Gita Hojii</label>
             <input type="text" id="jobCode" placeholder="Fkn: GH-001 / JOB-102">
           </div>
-
           <div>
             <label>9. Sadarkaa Gita Hojii</label>
             <input type="text" id="jobGrade" placeholder="Fkn: Sadarkaa IV / Grade 12">
           </div>
-
           <div>
             <label>10. Gahee Hojii</label>
             <input type="text" id="role" placeholder="Fkn: Ogeessa Humna Namaa">
           </div>
-
           <div>
             <label>11. Miindaa (Birr)</label>
             <input type="number" id="salary" placeholder="Fkn: 12500" min="0" step="0.01">
           </div>
-
           <div>
             <label>12. Guyyaa Hojii Itti Eegale (EC)</label>
             <div class="ec-date-row">
@@ -632,9 +798,7 @@
               <select id="startMonth" class="ec-month"></select>
               <input type="number" id="startYear" class="ec-year" placeholder="Waggaa" min="1900" max="2100">
             </div>
-            <div class="hint">Guyyaa / Ji'a / Waggaa (Fkn: 11/10/2010)</div>
           </div>
-
           <div>
             <label>13. Guyyaa Xumuraa (EC - Dirqama miti)</label>
             <div class="ec-date-row">
@@ -642,7 +806,6 @@
               <select id="endMonth" class="ec-month"></select>
               <input type="number" id="endYear" class="ec-year" placeholder="Waggaa" min="1900" max="2100">
             </div>
-            <div class="hint">Amma hojjechaa yoo jiraate duwwaa dhiisi</div>
           </div>
         </div>
 
@@ -650,10 +813,9 @@
           <button class="primary" style="flex:1;" id="submitBtn" onclick="saveEmployeeForm()">Galmeessi & Muuxannoo Shallagi</button>
           <button class="secondary" style="margin-top:16px; display:none; padding:11px 16px;" id="cancelEditBtn" onclick="cancelEdit()">Dhiisi (Cancel)</button>
         </div>
-        <div class="msg" id="statusMsg">Cloud Firestore waliin wal-qabsiifameera. Hojjettoota waajjiraa galmeessuun asitti tarreeffamanii ni taa'u.</div>
+        <div class="msg" id="statusMsg">Cloud Firestore waliin wal-qabsiifameera.</div>
       </div>
 
-      <!-- TARREE HOJJETTOOTAA -->
       <div class="box">
         <div class="toolbar">
           <div class="btn-row">
@@ -661,7 +823,10 @@
             <span class="read-only-note" id="userModeBanner" style="display:none;">Haala Ilaaluu Qofa (User): Pirofaayilii ilaaluu, barbaaduu, fi maxxansuu qofa dandeessa.</span>
           </div>
           <div class="btn-row no-print">
-            <input type="text" id="searchInput" class="search-input" placeholder="Maqaa, bakka dhalootaa, lakk. sooromaa, lakk. eenyummaa gitaa..." oninput="renderTable()">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="text" id="searchInput" class="search-input" placeholder="Maqaa, bakka dhalootaa, lakk. sooromaa..." oninput="debouncedRenderTable()">
+              <button type="button" class="secondary" onclick="clearSearch()">Haqi</button>
+            </div>
             <button class="success" onclick="exportToCsv()">Excel (CSV)</button>
             <button class="secondary" onclick="window.print()">Maxxansi (Print)</button>
             <button class="secondary admin-only" onclick="exportBackupJson()">Backup (JSON)</button>
@@ -696,9 +861,7 @@
               </tr>
             </thead>
             <tbody id="employeeTableBody">
-              <tr>
-                <td colspan="16" class="empty">Hojjetaan galmaa'e hin jiru.</td>
-              </tr>
+              <tr><td colspan="16" class="empty">Hojjetaan galmaa'e hin jiru.</td></tr>
             </tbody>
           </table>
         </div>
@@ -740,15 +903,11 @@
   </script>
 
   <script>
-    const LOCAL_EMPLOYEES_KEY = "hr_employees_full_ec_list";
-    const LOCAL_SETTINGS_KEY = "hr_office_full_settings";
-    const LOCAL_USERS_KEY = "hr_office_system_users_v2";
+    const DEFAULT_OFFICE_NAME = "Waajjira Abbaa Alangaa Aanaa Saasiggaa";
+    const DEFAULT_APP_NAME = "PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA";
+    const DEFAULT_LOGO_SRC = "Loogoo.jpg";
     const SESSION_KEY = "hr_active_session_v2";
-
-    const DEFAULT_ADMIN_EMAILS = [
-      "hirkooturaa8@gmail.com"
-    ];
-
+    const DEFAULT_ADMIN_EMAILS = ["hirkooturaa8@gmail.com"];
     const EMPLOYEES_COL = "employees";
     const USERS_COL = "system_users";
     const SETTINGS_DOC = db.collection("config").doc("office_settings");
@@ -757,50 +916,29 @@
     let employeesCache = [];
     let systemUsersCache = [];
     let currentSettings = {
-      officeName: "Maqaa Waajjirichaa",
-      appName: "Sirna Pirofaayilii Humna Namaa fi Shallaggii Muuxannoo",
-      logoDataUrl: ""
+      officeName: DEFAULT_OFFICE_NAME,
+      appName: DEFAULT_APP_NAME,
+      logoDataUrl: DEFAULT_LOGO_SRC
     };
 
-    let unsubEmployees = null;
-    let unsubSettings = null;
-    let unsubUsers = null;
-    let isOpeningApp = false;
+    let unsubEmployees = null, unsubSettings = null, unsubUsers = null;
+    let isOpeningApp = false, splashDone = false, pendingFirebaseUser = null;
+    let searchTimer = null;
 
     const EC_MONTHS = [
-      "Fulbaana",
-      "Onkoloolessa",
-      "Sadaasa",
-      "Muddee",
-      "Amajjii",
-      "Gurraandhala",
-      "Bitootessa",
-      "Ebla",
-      "Caamsaa",
-      "Waxabajjii",
-      "Adoolessa",
-      "Hagayya",
-      "Qaammee"
+      "Fulbaana", "Onkoloolessa", "Sadaasa", "Muddee", "Amajjii",
+      "Gurraandhala", "Bitootessa", "Ebla", "Caamsaa", "Waxabajjii",
+      "Adoolessa", "Hagayya", "Qaammee"
     ];
 
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     }
-
-    function pad2(num) {
-      return String(num ?? "").padStart(2, "0");
-    }
-
+    function pad2(num) { return String(num ?? "").padStart(2, "0"); }
     function formatEcDate(ecObj) {
       if (!ecObj || !ecObj.day || !ecObj.month || !ecObj.year) return "-";
       return `${pad2(ecObj.day)}/${pad2(ecObj.month)}/${ecObj.year}`;
     }
-
     function getBirthParts(emp) {
       return {
         godina: emp.birthGodina ?? emp.birthPlace ?? "",
@@ -809,69 +947,85 @@
       };
     }
 
-    function getCurrentSession() {
-      try {
-        return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      } catch (_) {
-        return null;
-      }
+    function readSessionData() {
+      try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null") || window.__hrTempSession || null; }
+      catch (_) { return window.__hrTempSession || null; }
     }
-
     function setSessionData(obj) {
-      try {
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(obj));
-      } catch (_) {}
+      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(obj)); } catch (_) {}
       window.__hrTempSession = obj;
     }
-
-    function readSessionData() {
-      return getCurrentSession() || window.__hrTempSession || null;
-    }
-
     function clearSessionData() {
-      try {
-        sessionStorage.removeItem(SESSION_KEY);
-      } catch (_) {}
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
       delete window.__hrTempSession;
     }
-
     function isAdmin() {
-      const sess = readSessionData();
-      if (!sess) return false;
-      if (DEFAULT_ADMIN_EMAILS.includes((sess.username || "").toLowerCase())) return true;
-      return sess.role === "Admin";
+      const s = readSessionData();
+      if (!s) return false;
+      return DEFAULT_ADMIN_EMAILS.includes((s.username || "").toLowerCase()) || s.role === "Admin";
     }
-
     function applyRolePermissions() {
       const admin = isAdmin();
       document.querySelectorAll(".admin-only").forEach(el => {
-        if (el.classList.contains("panel-box")) {
-          if (!admin) el.style.display = "none";
-        } else {
-          el.style.display = admin ? "" : "none";
+        if (el.classList.contains("panel-box")) { if (!admin) el.style.display = "none"; }
+        else el.style.display = admin ? "" : "none";
+      });
+      const b = document.getElementById("userModeBanner");
+      if (b) b.style.display = admin ? "none" : "inline-block";
+    }
+    function buildInitialSessionUser(u) {
+      const e = (u.email || "").trim().toLowerCase();
+      const adm = DEFAULT_ADMIN_EMAILS.includes(e);
+      return { uid: u.uid, fullName: adm ? "Hirkoo Turaa" : e, username: e, role: adm ? "Admin" : "User" };
+    }
+
+    function applySettings() {
+      const s = currentSettings || {};
+      const officeName = s.officeName || DEFAULT_OFFICE_NAME;
+      const appName = s.appName || DEFAULT_APP_NAME;
+      const logoSrc = s.logoDataUrl || DEFAULT_LOGO_SRC;
+
+      document.getElementById("officeNameDisplay").textContent = officeName;
+      document.getElementById("appNameDisplay").textContent = appName;
+      document.getElementById("splashOfficeName").textContent = officeName;
+      document.getElementById("splashAppName").textContent = appName;
+      document.getElementById("loginOfficeName").textContent = officeName;
+      document.title = appName;
+
+      ["splashLogoImg", "loginLogoImg"].forEach(id => {
+        const img = document.getElementById(id);
+        if (img) {
+          img.style.display = "block";
+          img.dataset.failed = "0";
+          img.src = logoSrc;
         }
       });
 
-      const banner = document.getElementById("userModeBanner");
-      if (banner) {
-        banner.style.display = admin ? "none" : "inline-block";
-      }
+      const logoEl = document.getElementById("logoDisplay");
+      logoEl.innerHTML = logoSrc
+        ? `<img src="${escapeHtml(logoSrc)}" alt="Loogoo Waajjirichaa" onerror="this.parentElement.textContent='Loogoo'">`
+        : "Loogoo";
 
-      if (!admin && editingId !== null) {
-        editingId = null;
-        clearForm();
+      document.getElementById("officeNameInput").value = officeName;
+      document.getElementById("appNameInput").value = appName;
+    }
+
+    function forceCloseSplash() {
+      const splash = document.getElementById("splashScreen");
+      if (!splash) return;
+      splash.classList.add("hide");
+      splash.style.display = "none";
+      if (pendingFirebaseUser) {
+        openApp(pendingFirebaseUser);
+      } else {
+        const gate = document.getElementById("loginGate");
+        if (gate) gate.style.display = "flex";
       }
     }
 
-    function buildInitialSessionUser(firebaseUser) {
-      const emailLower = (firebaseUser.email || "").trim().toLowerCase();
-      const isHardcodedAdmin = DEFAULT_ADMIN_EMAILS.includes(emailLower);
-      return {
-        uid: firebaseUser.uid,
-        fullName: isHardcodedAdmin ? "Hirkoo Turaa" : (firebaseUser.email || "User"),
-        username: emailLower,
-        role: isHardcodedAdmin ? "Admin" : "User"
-      };
+    function finishSplashRouting() {
+      if (!splashDone) return;
+      forceCloseSplash();
     }
 
     async function submitLogin(event) {
@@ -880,11 +1034,9 @@
       const password = document.getElementById("authPass").value;
       const err = document.getElementById("authError");
       const btn = document.getElementById("loginSubmitBtn");
-
       err.style.display = "none";
       btn.disabled = true;
       btn.textContent = "Seenaa jira...";
-
       try {
         const cred = await auth.signInWithEmailAndPassword(email, password);
         if (cred && cred.user) {
@@ -892,10 +1044,7 @@
           await openApp(cred.user);
         }
       } catch (error) {
-        console.error("Login error:", error);
-        const code = error && error.code ? error.code : "unknown-error";
-        const msg = error && error.message ? error.message : "Seenuu hin dandeenye.";
-        err.textContent = `Seenuu dide (${code}): ${msg}`;
+        err.textContent = `Seenuu dide (${error.code || "error"}): ${error.message}`;
         err.style.display = "block";
       } finally {
         btn.disabled = false;
@@ -904,19 +1053,15 @@
     }
 
     function detachListeners() {
-      if (typeof unsubEmployees === "function") { unsubEmployees(); unsubEmployees = null; }
-      if (typeof unsubSettings === "function") { unsubSettings(); unsubSettings = null; }
-      if (typeof unsubUsers === "function") { unsubUsers(); unsubUsers = null; }
+      if (unsubEmployees) { unsubEmployees(); unsubEmployees = null; }
+      if (unsubSettings) { unsubSettings(); unsubSettings = null; }
+      if (unsubUsers) { unsubUsers(); unsubUsers = null; }
     }
 
     function logoutSystem() {
       detachListeners();
       clearSessionData();
-      editingId = null;
-      employeesCache = [];
-      systemUsersCache = [];
-      document.getElementById("authEmail").value = "";
-      document.getElementById("authPass").value = "";
+      pendingFirebaseUser = null;
       auth.signOut().finally(() => {
         document.getElementById("appContent").style.display = "none";
         document.getElementById("loginGate").style.display = "flex";
@@ -926,151 +1071,43 @@
     async function syncUserRoleFromFirestore(firebaseUser) {
       const emailLower = (firebaseUser.email || "").trim().toLowerCase();
       const isHardcodedAdmin = DEFAULT_ADMIN_EMAILS.includes(emailLower);
-
       try {
-        const snap = await db.collection(USERS_COL)
-          .where("username", "==", emailLower)
-          .limit(1)
-          .get();
-
+        const snap = await db.collection(USERS_COL).where("username", "==", emailLower).limit(1).get();
         let resolvedRole = isHardcodedAdmin ? "Admin" : "User";
-        let resolvedName = isHardcodedAdmin ? "Hirkoo Turaa" : (firebaseUser.email || "User");
-
+        let resolvedName = isHardcodedAdmin ? "Hirkoo Turaa" : emailLower;
         if (!snap.empty) {
-          const docData = snap.docs[0].data();
-          if (!isHardcodedAdmin && (docData.role === "Admin" || docData.role === "User")) {
-            resolvedRole = docData.role;
-          }
-          if (docData.fullName) {
-            resolvedName = docData.fullName;
-          }
-        } else if (isHardcodedAdmin) {
-          await db.collection(USERS_COL).add({
-            fullName: "Hirkoo Turaa",
-            username: emailLower,
-            role: "Admin",
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
+          const d = snap.docs[0].data();
+          if (!isHardcodedAdmin && (d.role === "Admin" || d.role === "User")) resolvedRole = d.role;
+          if (d.fullName) resolvedName = d.fullName;
         }
-
-        const updatedObj = {
-          uid: firebaseUser.uid,
-          fullName: resolvedName,
-          username: emailLower,
-          role: resolvedRole
-        };
+        const updatedObj = { uid: firebaseUser.uid, fullName: resolvedName, username: emailLower, role: resolvedRole };
         setSessionData(updatedObj);
-        const roleLabel = updatedObj.role === "Admin" ? "Admin" : "User - Ilaaluu Qofa";
-        document.getElementById("activeUserBadge").textContent = `Seene: ${updatedObj.fullName} (${roleLabel})`;
+        document.getElementById("activeUserBadge").textContent = `Seene: ${updatedObj.fullName} (${updatedObj.role === "Admin" ? "Admin" : "User - Ilaaluu Qofa"})`;
         applyRolePermissions();
-      } catch (err) {
-        console.warn("Role lookup fallback:", err.code || err.message);
-      }
-    }
-
-    async function migrateLocalDataToFirestoreIfNeeded() {
-      if (!isAdmin()) return;
-      const migratedFlag = localStorage.getItem("hr_firestore_migrated_v1");
-      if (migratedFlag === "true") return;
-
-      try {
-        const localSettingsRaw = localStorage.getItem(LOCAL_SETTINGS_KEY);
-        if (localSettingsRaw) {
-          const parsedSettings = JSON.parse(localSettingsRaw);
-          const snap = await SETTINGS_DOC.get();
-          if (!snap.exists && parsedSettings) {
-            await SETTINGS_DOC.set({
-              officeName: parsedSettings.officeName || "Maqaa Waajjirichaa",
-              appName: parsedSettings.appName || "Sirna Pirofaayilii Humna Namaa fi Shallaggii Muuxannoo",
-              logoDataUrl: parsedSettings.logoDataUrl || ""
-            });
-          }
-        }
-
-        const localEmpsRaw = localStorage.getItem(LOCAL_EMPLOYEES_KEY);
-        if (localEmpsRaw) {
-          const localEmps = JSON.parse(localEmpsRaw);
-          if (Array.isArray(localEmps) && localEmps.length > 0) {
-            const existingSnap = await db.collection(EMPLOYEES_COL).limit(1).get();
-            if (existingSnap.empty) {
-              const batch = db.batch();
-              localEmps.forEach((emp, idx) => {
-                const docId = String(emp.id || (Date.now() + idx));
-                const { id, ...rest } = emp;
-                batch.set(db.collection(EMPLOYEES_COL).doc(docId), rest);
-              });
-              await batch.commit();
-            }
-          }
-        }
-
-        const localUsersRaw = localStorage.getItem(LOCAL_USERS_KEY);
-        if (localUsersRaw) {
-          const localUsers = JSON.parse(localUsersRaw);
-          if (Array.isArray(localUsers) && localUsers.length > 0) {
-            const existingUsersSnap = await db.collection(USERS_COL).limit(1).get();
-            if (existingUsersSnap.empty) {
-              const batch = db.batch();
-              localUsers.forEach((u, idx) => {
-                const docId = String(u.id || ("user-" + (Date.now() + idx)));
-                const { id, password, ...safeUser } = u;
-                batch.set(db.collection(USERS_COL).doc(docId), {
-                  ...safeUser,
-                  username: (safeUser.username || "").trim().toLowerCase()
-                });
-              });
-              await batch.commit();
-            }
-          }
-        }
-
-        localStorage.setItem("hr_firestore_migrated_v1", "true");
-      } catch (err) {
-        console.warn("Migration skipped/error:", err);
-      }
+      } catch (_) {}
     }
 
     function startFirestoreListeners() {
       detachListeners();
-
       unsubSettings = SETTINGS_DOC.onSnapshot((doc) => {
         if (doc.exists) {
+          const d = doc.data();
           currentSettings = {
-            officeName: doc.data().officeName || "Maqaa Waajjirichaa",
-            appName: doc.data().appName || "Sirna Pirofaayilii Humna Namaa",
-            logoDataUrl: doc.data().logoDataUrl || ""
+            officeName: d.officeName || DEFAULT_OFFICE_NAME,
+            appName: d.appName || DEFAULT_APP_NAME,
+            logoDataUrl: d.logoDataUrl || DEFAULT_LOGO_SRC
           };
+          applySettings();
         }
-        applySettings();
-      }, (err) => {
-        console.error("Settings snapshot error:", err);
       });
-
       unsubEmployees = db.collection(EMPLOYEES_COL).onSnapshot((snapshot) => {
-        employeesCache = snapshot.docs.map(d => ({
-          id: d.id,
-          ...d.data()
-        }));
+        employeesCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderTable();
-      }, (err) => {
-        console.error("Employees snapshot error:", err);
-        const statusEl = document.getElementById("statusMsg");
-        if (statusEl) {
-          setStatus(`<strong>Dogoggora Firestore:</strong> Daataa dubbisuu hin dandeenye (${escapeHtml(err.message || err.code)})`);
-        }
       });
-
       if (isAdmin()) {
         unsubUsers = db.collection(USERS_COL).onSnapshot((snapshot) => {
-          systemUsersCache = snapshot.docs.map(d => ({
-            id: d.id,
-            ...d.data()
-          }));
-          if (isAdmin()) {
-            renderSystemUsersTable();
-          }
-        }, (err) => {
-          console.error("Users snapshot error:", err);
+          systemUsersCache = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderSystemUsersTable();
         });
       }
     }
@@ -1078,103 +1115,45 @@
     async function openApp(firebaseUser) {
       const sess = readSessionData();
       if (!sess) return;
-
       document.getElementById("loginGate").style.display = "none";
       document.getElementById("appContent").style.display = "block";
-      const roleLabel = sess.role === "Admin" ? "Admin" : "User - Ilaaluu Qofa";
-      document.getElementById("activeUserBadge").textContent = `Seene: ${sess.fullName} (${roleLabel})`;
+      document.getElementById("activeUserBadge").textContent = `Seene: ${sess.fullName} (${sess.role === "Admin" ? "Admin" : "User - Ilaaluu Qofa"})`;
       applyRolePermissions();
       renderTodayEcBanner();
       applySettings();
-
       if (isOpeningApp) return;
       isOpeningApp = true;
       try {
-        if (firebaseUser) {
-          await syncUserRoleFromFirestore(firebaseUser);
-        }
-        await migrateLocalDataToFirestoreIfNeeded();
+        if (firebaseUser) await syncUserRoleFromFirestore(firebaseUser);
         startFirestoreListeners();
-      } finally {
-        isOpeningApp = false;
-      }
+      } finally { isOpeningApp = false; }
     }
 
     async function addSystemUser() {
-      if (!isAdmin()) {
-        alert("Mirga kana kan qabu Admin qofa dha.");
-        return;
-      }
+      if (!isAdmin()) return;
       const fullName = document.getElementById("sysFullName").value.trim();
       const username = document.getElementById("sysUsername").value.trim().toLowerCase();
       const role = document.getElementById("sysRole").value;
-
-      if (!fullName || !username) {
-        setStatus("Maaloo <strong>Maqaa Guutuu</strong> fi <strong>User Name / Email</strong> galchi.");
-        return;
-      }
-
-      if (systemUsersCache.some(x => (x.username || "").toLowerCase() === username)) {
-        setStatus(`User Name "<strong>${escapeHtml(username)}</strong>" duraan jira.`);
-        return;
-      }
-
-      try {
-        await db.collection(USERS_COL).add({
-          fullName,
-          username,
-          role,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        document.getElementById("sysFullName").value = "";
-        document.getElementById("sysUsername").value = "";
-        document.getElementById("sysPassword").value = "";
-        document.getElementById("sysRole").value = "User";
-
-        setStatus(`Hojjetaan waajjiraa <strong>${escapeHtml(fullName)}</strong> (${escapeHtml(role)}) Firestore irratti galmaa'eera.`);
-      } catch (err) {
-        setStatus(`Dogoggora galmeessuu: ${escapeHtml(err.message || err.code)}`);
-      }
+      if (!fullName || !username) return;
+      await db.collection(USERS_COL).add({ fullName, username, role, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      document.getElementById("sysFullName").value = "";
+      document.getElementById("sysUsername").value = "";
+      document.getElementById("sysPassword").value = "";
     }
 
     async function deleteSystemUser(id) {
-      if (!isAdmin()) {
-        alert("Mirga kana kan qabu Admin qofa dha.");
-        return;
-      }
-      if (systemUsersCache.length <= 1) {
-        setStatus("Yoo xiqqaate user tokko hafuu qaba.");
-        return;
-      }
+      if (!isAdmin() || systemUsersCache.length <= 1) return;
       const target = systemUsersCache.find(x => x.id === id);
-      if (!target) return;
-      if (!confirm(`User "${target.username}" haquu barbaaddaa?`)) return;
-
-      try {
-        await db.collection(USERS_COL).doc(id).delete();
-        setStatus(`User "<strong>${escapeHtml(target.username)}</strong>" haqameera.`);
-      } catch (err) {
-        setStatus(`Dogoggora haquu: ${escapeHtml(err.message || err.code)}`);
-      }
+      if (!target || !confirm(`User "${target.username}" haquu barbaaddaa?`)) return;
+      await db.collection(USERS_COL).doc(id).delete();
     }
 
     function renderSystemUsersTable() {
       if (!isAdmin()) return;
       const tbody = document.getElementById("systemUsersTableBody");
-      if (!systemUsersCache.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty">User galmaa'e hin jiru.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = systemUsersCache.map((u, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${escapeHtml(u.fullName)}</strong></td>
-          <td><code>${escapeHtml(u.username)}</code></td>
-          <td>${escapeHtml(u.role)}</td>
-          <td><button class="action-btn btn-delete" onclick="deleteSystemUser('${u.id}')">Haqi</button></td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = systemUsersCache.length
+        ? systemUsersCache.map((u, i) => `<tr><td>${i+1}</td><td><strong>${escapeHtml(u.fullName)}</strong></td><td><code>${escapeHtml(u.username)}</code></td><td>${escapeHtml(u.role)}</td><td><button class="action-btn btn-delete" onclick="deleteSystemUser('${u.id}')">Haqi</button></td></tr>`).join("")
+        : `<tr><td colspan="5" class="empty">User galmaa'e hin jiru.</td></tr>`;
     }
 
     function togglePanel(id) {
@@ -1185,355 +1164,159 @@
       target.style.display = wasOpen ? "none" : "block";
     }
 
-    function applySettings() {
-      const s = currentSettings || {};
-      document.getElementById("officeNameDisplay").textContent = s.officeName || "Maqaa Waajjirichaa";
-      document.getElementById("appNameDisplay").textContent = s.appName || "Sirna Pirofaayilii Humna Namaa";
-      document.title = s.appName || "Pirofaayilii Humna Namaa";
-
-      const logoEl = document.getElementById("logoDisplay");
-      if (s.logoDataUrl) {
-        logoEl.innerHTML = `<img src="${s.logoDataUrl}" alt="Loogoo Waajjirichaa">`;
-      } else {
-        logoEl.textContent = "Loogoo";
-      }
-
-      document.getElementById("officeNameInput").value = s.officeName || "";
-      document.getElementById("appNameInput").value = s.appName || "";
-    }
-
     async function saveSettings() {
-      if (!isAdmin()) {
-        alert("Mirga kana kan qabu Admin qofa dha.");
-        return;
-      }
-      const officeName = document.getElementById("officeNameInput").value.trim() || "Maqaa Waajjirichaa";
-      const appName = document.getElementById("appNameInput").value.trim() || "Sirna Pirofaayilii Humna Namaa";
+      if (!isAdmin()) return;
+      const officeName = document.getElementById("officeNameInput").value.trim() || DEFAULT_OFFICE_NAME;
+      const appName = document.getElementById("appNameInput").value.trim() || DEFAULT_APP_NAME;
       const fileInput = document.getElementById("logoInput");
-      let logoDataUrl = currentSettings.logoDataUrl || "";
-
-      try {
-        if (fileInput.files && fileInput.files[0]) {
-          logoDataUrl = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = (e) => resolve(e.target.result);
-            reader.onerror = reject;
-            reader.readAsDataURL(fileInput.files[0]);
-          });
-        }
-
-        await SETTINGS_DOC.set({
-          officeName,
-          appName,
-          logoDataUrl,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-
-        currentSettings = { officeName, appName, logoDataUrl };
-        applySettings();
-        togglePanel("settingsPanel");
-        setStatus("Qindaa'inni waajjirichaa Firestore irratti ol kaa'ameera.");
-      } catch (err) {
-        setStatus(`Dogoggora ol kaa'uu: ${escapeHtml(err.message || err.code)}`);
+      let logoDataUrl = currentSettings.logoDataUrl || DEFAULT_LOGO_SRC;
+      if (fileInput.files && fileInput.files[0]) {
+        logoDataUrl = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = e => resolve(e.target.result);
+          r.onerror = reject;
+          r.readAsDataURL(fileInput.files[0]);
+        });
       }
+      await SETTINGS_DOC.set({ officeName, appName, logoDataUrl, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+      currentSettings = { officeName, appName, logoDataUrl };
+      applySettings();
+      togglePanel("settingsPanel");
+      setStatus("Qindaa'inni ol kaa'ameera.");
     }
 
     async function removeLogo() {
-      if (!isAdmin()) {
-        alert("Mirga kana kan qabu Admin qofa dha.");
-        return;
-      }
-      try {
-        await SETTINGS_DOC.set({
-          logoDataUrl: "",
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        currentSettings.logoDataUrl = "";
-        document.getElementById("logoInput").value = "";
-        applySettings();
-        setStatus("Loogoon haqameera.");
-      } catch (err) {
-        setStatus(`Dogoggora loogoo haquu: ${escapeHtml(err.message || err.code)}`);
-      }
+      if (!isAdmin()) return;
+      await SETTINGS_DOC.set({ logoDataUrl: "" }, { merge: true });
+      currentSettings.logoDataUrl = "";
+      applySettings();
     }
 
     function populateMonthSelects() {
-      const ids = ["birthMonth", "startMonth", "endMonth"];
-      ids.forEach(id => {
+      ["birthMonth", "startMonth", "endMonth"].forEach(id => {
         const sel = document.getElementById(id);
-        sel.innerHTML = `<option value="">Ji'a</option>`;
-        EC_MONTHS.forEach((label, idx) => {
-          const m = idx + 1;
-          sel.innerHTML += `<option value="${m}">${pad2(m)} - ${label}</option>`;
-        });
+        sel.innerHTML = `<option value="">Ji'a</option>` + EC_MONTHS.map((m, i) => `<option value="${i+1}">${pad2(i+1)} - ${m}</option>`).join("");
       });
     }
 
-    function isEcLeapYear(year) {
-      return year % 4 === 3;
-    }
-
-    function ecDaysInMonth(year, month) {
-      if (month >= 1 && month <= 12) return 30;
-      if (month === 13) return isEcLeapYear(year) ? 6 : 5;
-      return 0;
-    }
+    function isEcLeapYear(y) { return y % 4 === 3; }
+    function ecDaysInMonth(y, m) { return (m >= 1 && m <= 12) ? 30 : (m === 13 ? (isEcLeapYear(y) ? 6 : 5) : 0); }
 
     function gregorianToEc(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = dateObj.getMonth() + 1;
-      const d = dateObj.getDate();
-
-      const newYearDay = (y % 4 === 0) ? 12 : 11;
-      const newYearDate = new Date(y, 8, newYearDay);
+      const y = dateObj.getFullYear(), m = dateObj.getMonth() + 1, d = dateObj.getDate();
+      const newYearDate = new Date(y, 8, (y % 4 === 0) ? 12 : 11);
       const currentDate = new Date(y, m - 1, d);
       const msPerDay = 86400000;
       let ecYear, diffDays;
-
       if (currentDate >= newYearDate) {
         ecYear = y - 7;
         diffDays = Math.floor((currentDate - newYearDate) / msPerDay);
       } else {
         ecYear = y - 8;
-        const prevNewYearDay = ((y - 1) % 4 === 0) ? 12 : 11;
-        const prevNewYearDate = new Date(y - 1, 8, prevNewYearDay);
-        diffDays = Math.floor((currentDate - prevNewYearDate) / msPerDay);
+        const prevDate = new Date(y - 1, 8, ((y - 1) % 4 === 0) ? 12 : 11);
+        diffDays = Math.floor((currentDate - prevDate) / msPerDay);
       }
-
-      return {
-        year: ecYear,
-        month: Math.floor(diffDays / 30) + 1,
-        day: (diffDays % 30) + 1
-      };
+      return { year: ecYear, month: Math.floor(diffDays / 30) + 1, day: (diffDays % 30) + 1 };
     }
 
     function renderTodayEcBanner() {
       const todayEc = gregorianToEc(new Date());
-      document.getElementById("todayEcBanner").textContent =
-        `Guyyaa har'aa (EC): ${formatEcDate(todayEc)} — Guyyaan xumuraa yoo hin galmaa'in muuxannoon hanga guyyaa har'aatti ni shallagama.`;
+      document.getElementById("todayEcBanner").textContent = `Guyyaa har'aa (EC): ${formatEcDate(todayEc)}`;
     }
 
-    function ecToTotalDays(year, month, day) {
+    function ecToTotalDays(y, m, d) {
       let total = 0;
-      for (let y = 0; y < year; y++) {
-        total += isEcLeapYear(y) ? 366 : 365;
-      }
-      return total + (month - 1) * 30 + (day - 1);
+      for (let i = 0; i < y; i++) total += isEcLeapYear(i) ? 366 : 365;
+      return total + (m - 1) * 30 + (d - 1);
     }
 
-    function validateEcDate(year, month, day) {
-      if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) {
-        return "Maaloo guyyaa, ji'a, fi waggaa sirrii galchi.";
-      }
-      if (month < 1 || month > 13) {
-        return "Ji'i EC 1 hanga 13 qofa ta'uu qaba.";
-      }
-      const maxDay = ecDaysInMonth(year, month);
-      if (day < 1 || day > maxDay) {
-        return `Ji'a ${pad2(month)}f waggaa ${year} keessatti guyyaan 1 hanga ${maxDay} qofa ta'uu danda'a.`;
-      }
+    function validateEcDate(y, m, d) {
+      if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return "Guyyaa, ji'a, waggaa sirrii galchi.";
+      if (m < 1 || m > 13) return "Ji'i 1-13 ta'uu qaba.";
+      const maxD = ecDaysInMonth(y, m);
+      if (d < 1 || d > maxD) return `Guyyaan 1-${maxD} ta'uu qaba.`;
       return null;
     }
 
     function calcEcDuration(startEc, endEcOrNull) {
       const endEc = endEcOrNull || gregorianToEc(new Date());
-      const startTotal = ecToTotalDays(startEc.year, startEc.month, startEc.day);
-      const endTotal = ecToTotalDays(endEc.year, endEc.month, endEc.day);
-
-      if (endTotal < startTotal) {
-        return { error: "Guyyaan xumuraa guyyaa jalqabaa dura ta'uu hin danda'u." };
+      if (ecToTotalDays(endEc.year, endEc.month, endEc.day) < ecToTotalDays(startEc.year, startEc.month, startEc.day)) {
+        return { error: "Guyyaan xumuraa jalqabaa dura ta'uu hin danda'u." };
       }
-
-      let years = endEc.year - startEc.year;
-      let months = endEc.month - startEc.month;
-      let days = endEc.day - startEc.day;
-
-      if (days < 0) {
-        months -= 1;
-        const prevMonth = endEc.month === 1 ? 13 : endEc.month - 1;
-        const prevYear = endEc.month === 1 ? endEc.year - 1 : endEc.year;
-        days += ecDaysInMonth(prevYear, prevMonth);
-      }
-
-      if (months < 0) {
-        years -= 1;
-        months += 13;
-      }
-
+      let years = endEc.year - startEc.year, months = endEc.month - startEc.month, days = endEc.day - startEc.day;
+      if (days < 0) { months--; days += ecDaysInMonth(endEc.month === 1 ? endEc.year - 1 : endEc.year, endEc.month === 1 ? 13 : endEc.month - 1); }
+      if (months < 0) { years--; months += 13; }
       return { years, months, days };
     }
 
-    function formatExperience(exp) {
-      if (exp.error) return exp.error;
-      return `Waggaa ${exp.years}, Ji'a ${exp.months}, Guyyaa ${exp.days}`;
-    }
-
-    function getEmployees() {
-      return employeesCache;
-    }
-
-    function setStatus(html) {
-      document.getElementById("statusMsg").innerHTML = html;
-    }
+    function formatExperience(exp) { return exp.error ? exp.error : `Waggaa ${exp.years}, Ji'a ${exp.months}, Guyyaa ${exp.days}`; }
+    function getEmployees() { return employeesCache; }
+    function setStatus(html) { document.getElementById("statusMsg").innerHTML = html; }
 
     function clearForm() {
-      [
-        "fullName", "gender", "birthGodina", "birthAanaa", "birthGanda",
-        "birthYear", "birthMonth", "birthDay",
-        "educationLevel", "fieldOfStudy", "pensionNo", "jobCode", "jobGrade",
-        "role", "salary", "startYear", "startMonth", "startDay",
-        "endYear", "endMonth", "endDay"
-      ].forEach(id => {
-        document.getElementById(id).value = "";
-      });
+      ["fullName","gender","birthGodina","birthAanaa","birthGanda","birthYear","birthMonth","birthDay","educationLevel","fieldOfStudy","pensionNo","jobCode","jobGrade","role","salary","startYear","startMonth","startDay","endYear","endMonth","endDay"].forEach(id => document.getElementById(id).value = "");
     }
 
     function cancelEdit() {
-      editingId = null;
-      clearForm();
+      editingId = null; clearForm();
       document.getElementById("formTitle").textContent = "Unka Pirofaayilii Hojjetaa fi Muuxannoo Hojii (EC)";
       document.getElementById("submitBtn").textContent = "Galmeessi & Muuxannoo Shallagi";
       document.getElementById("cancelEditBtn").style.display = "none";
-      setStatus("Haal-jijjiirraan (edit) haqameera.");
     }
 
     async function saveEmployeeForm() {
-      if (!isAdmin()) {
-        alert("Mirga edit gochuu ykn galmeessuu kan qabu Admin qofa dha.");
-        return;
-      }
-
+      if (!isAdmin()) return;
       const fullName = document.getElementById("fullName").value.trim();
       const gender = document.getElementById("gender").value;
       const birthGodina = document.getElementById("birthGodina").value.trim();
       const birthAanaa = document.getElementById("birthAanaa").value.trim();
       const birthGanda = document.getElementById("birthGanda").value.trim();
-
       const birthYear = parseInt(document.getElementById("birthYear").value, 10);
       const birthMonth = parseInt(document.getElementById("birthMonth").value, 10);
       const birthDay = parseInt(document.getElementById("birthDay").value, 10);
-
       const educationLevel = document.getElementById("educationLevel").value;
       const fieldOfStudy = document.getElementById("fieldOfStudy").value.trim();
       const pensionNo = document.getElementById("pensionNo").value.trim();
       const jobCode = document.getElementById("jobCode").value.trim();
       const jobGrade = document.getElementById("jobGrade").value.trim();
       const role = document.getElementById("role").value.trim();
-      const salaryVal = document.getElementById("salary").value;
-      const salary = salaryVal === "" ? 0 : parseFloat(salaryVal);
-
+      const salary = parseFloat(document.getElementById("salary").value || 0);
       const startYear = parseInt(document.getElementById("startYear").value, 10);
       const startMonth = parseInt(document.getElementById("startMonth").value, 10);
       const startDay = parseInt(document.getElementById("startDay").value, 10);
 
-      const endYRaw = document.getElementById("endYear").value;
-      const endMRaw = document.getElementById("endMonth").value;
-      const endDRaw = document.getElementById("endDay").value;
+      if (!fullName || !gender || !role) { setStatus("Maaloo dirqama guuti."); return; }
+      const bErr = validateEcDate(birthYear, birthMonth, birthDay);
+      if (bErr) { setStatus(bErr); return; }
+      const sErr = validateEcDate(startYear, startMonth, startDay);
+      if (sErr) { setStatus(sErr); return; }
 
-      if (
-        !fullName || !gender || !birthGodina || !birthAanaa || !birthGanda ||
-        !educationLevel || !fieldOfStudy || !pensionNo || !jobCode || !jobGrade || !role
-      ) {
-        setStatus("Maaloo dirqama odeeffannoo hojjetaa guutuu (Bakka Dhalootaa, Lakk. Sooromaa, fi Lakk. Eenyummaa Gita Hojii dabalatee) guuti.");
-        return;
-      }
-
-      if (Number.isNaN(salary) || salary < 0) {
-        setStatus("Maaloo miindaa sirrii (0 ykn isaa ol) galchi.");
-        return;
-      }
-
-      const birthErr = validateEcDate(birthYear, birthMonth, birthDay);
-      if (birthErr) {
-        setStatus(`<strong>Bara Dhalootaa (EC):</strong> ${birthErr}`);
-        return;
-      }
-
-      const startErr = validateEcDate(startYear, startMonth, startDay);
-      if (startErr) {
-        setStatus(`<strong>Guyyaa Hojii Itti Eegale (EC):</strong> ${startErr}`);
-        return;
-      }
-
+      const endY = document.getElementById("endYear").value, endM = document.getElementById("endMonth").value, endD = document.getElementById("endDay").value;
       let endEc = null;
-      if (endYRaw || endMRaw || endDRaw) {
-        if (!endYRaw || !endMRaw || !endDRaw) {
-          setStatus("Guyyaa xumuraa galchuuf guyyaa, ji'a, fi waggaa sadanuu guuti (ykn sadanuu duwwaa dhiisi).");
-          return;
-        }
-        const endYear = parseInt(endYRaw, 10);
-        const endMonth = parseInt(endMRaw, 10);
-        const endDay = parseInt(endDRaw, 10);
-        const endErr = validateEcDate(endYear, endMonth, endDay);
-        if (endErr) {
-          setStatus(`<strong>Guyyaa Xumuraa (EC):</strong> ${endErr}`);
-          return;
-        }
-        endEc = { year: endYear, month: endMonth, day: endDay };
-      }
-
-      const startEc = { year: startYear, month: startMonth, day: startDay };
-      const exp = calcEcDuration(startEc, endEc);
-      if (exp.error) {
-        setStatus(`<strong>Dogoggora Guyyaa:</strong> ${exp.error}`);
-        return;
-      }
+      if (endY || endM || endD) endEc = { year: parseInt(endY, 10), month: parseInt(endM, 10), day: parseInt(endD, 10) };
 
       const recordData = {
-        fullName,
-        gender,
-        birthGodina,
-        birthAanaa,
-        birthGanda,
+        fullName, gender, birthGodina, birthAanaa, birthGanda,
         birthPlace: `${birthGodina}, ${birthAanaa}, ${birthGanda}`,
         birthEc: { year: birthYear, month: birthMonth, day: birthDay },
-        educationLevel,
-        fieldOfStudy,
-        pensionNo,
-        jobCode,
-        jobGrade,
-        role,
-        salary,
-        startEc,
-        endEc
+        educationLevel, fieldOfStudy, pensionNo, jobCode, jobGrade, role, salary,
+        startEc: { year: startYear, month: startMonth, day: startDay }, endEc
       };
 
-      const submitBtn = document.getElementById("submitBtn");
-      submitBtn.disabled = true;
-
-      try {
-        if (editingId !== null) {
-          await db.collection(EMPLOYEES_COL).doc(editingId).set({
-            ...recordData,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
-          setStatus(`Pirofaayiliin <strong>${escapeHtml(fullName)}</strong> Firestore irratti sirreeffameera. Muuxannoo: <strong>${formatExperience(exp)}</strong>`);
-          cancelEdit();
-          return;
-        }
-
-        await db.collection(EMPLOYEES_COL).add({
-          ...recordData,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
+      if (editingId !== null) {
+        await db.collection(EMPLOYEES_COL).doc(editingId).set({ ...recordData, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        cancelEdit();
+      } else {
+        await db.collection(EMPLOYEES_COL).add({ ...recordData, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
         clearForm();
-        setStatus(`<strong>${escapeHtml(fullName)}</strong> Firestore irratti galmaa'eera. Muuxannoo Hojii: <strong>${formatExperience(exp)}</strong>`);
-      } catch (err) {
-        setStatus(`Dogoggora ol kaa'uu: ${escapeHtml(err.message || err.code)}`);
-      } finally {
-        submitBtn.disabled = false;
       }
+      setStatus("Galmeen ol kaa'ameera.");
     }
 
     function editEmployee(id) {
-      if (!isAdmin()) {
-        alert("Pirofaayilii hojjetaa edit gochuu kan danda'u Admin qofa dha.");
-        return;
-      }
-
-      const emp = getEmployees().find(item => item.id === id);
+      if (!isAdmin()) return;
+      const emp = getEmployees().find(x => x.id === id);
       if (!emp) return;
-
       const bp = getBirthParts(emp);
       editingId = id;
       document.getElementById("fullName").value = emp.fullName || "";
@@ -1544,7 +1327,6 @@
       document.getElementById("birthYear").value = emp.birthEc?.year ?? "";
       document.getElementById("birthMonth").value = emp.birthEc?.month ?? "";
       document.getElementById("birthDay").value = emp.birthEc?.day ?? "";
-
       document.getElementById("educationLevel").value = emp.educationLevel || "";
       document.getElementById("fieldOfStudy").value = emp.fieldOfStudy || "";
       document.getElementById("pensionNo").value = emp.pensionNo || "";
@@ -1552,272 +1334,130 @@
       document.getElementById("jobGrade").value = emp.jobGrade || "";
       document.getElementById("role").value = emp.role || "";
       document.getElementById("salary").value = emp.salary ?? "";
-
       document.getElementById("startYear").value = emp.startEc?.year ?? "";
       document.getElementById("startMonth").value = emp.startEc?.month ?? "";
       document.getElementById("startDay").value = emp.startEc?.day ?? "";
-
-      if (emp.endEc) {
-        document.getElementById("endYear").value = emp.endEc.year ?? "";
-        document.getElementById("endMonth").value = emp.endEc.month ?? "";
-        document.getElementById("endDay").value = emp.endEc.day ?? "";
-      } else {
-        document.getElementById("endYear").value = "";
-        document.getElementById("endMonth").value = "";
-        document.getElementById("endDay").value = "";
-      }
-
-      document.getElementById("formTitle").textContent = `Pirofaayilii Sirreessi: ${emp.fullName}`;
-      document.getElementById("submitBtn").textContent = "Jijjiirama Ol Kaa'i";
+      document.getElementById("endYear").value = emp.endEc?.year ?? "";
+      document.getElementById("endMonth").value = emp.endEc?.month ?? "";
+      document.getElementById("endDay").value = emp.endEc?.day ?? "";
       document.getElementById("cancelEditBtn").style.display = "inline-block";
-      setStatus(`Amma pirofaayilii <strong>${escapeHtml(emp.fullName)}</strong> sirreessaa jirta.`);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     async function deleteEmployee(id) {
-      if (!isAdmin()) {
-        alert("Pirofaayilii hojjetaa haquu kan danda'u Admin qofa dha.");
-        return;
-      }
-
-      const emp = getEmployees().find(item => item.id === id);
-      if (!emp) return;
-      if (!confirm(`Hojjetaa "${emp.fullName}" tarree keessaa haquu barbaaddaa?`)) return;
-
-      try {
-        await db.collection(EMPLOYEES_COL).doc(id).delete();
-        if (editingId === id) cancelEdit();
-        setStatus(`Hojjetaan <strong>${escapeHtml(emp.fullName)}</strong> Firestore keessaa haqameera.`);
-      } catch (err) {
-        setStatus(`Dogoggora haquu: ${escapeHtml(err.message || err.code)}`);
-      }
+      if (!isAdmin() || !confirm("Haquu barbaaddaa?")) return;
+      await db.collection(EMPLOYEES_COL).doc(id).delete();
     }
 
     function viewProfile(id) {
-      const emp = getEmployees().find(item => item.id === id);
+      const emp = getEmployees().find(x => x.id === id);
       if (!emp) return;
-
       const bp = getBirthParts(emp);
       const exp = formatExperience(calcEcDuration(emp.startEc, emp.endEc));
-      const endText = emp.endEc ? formatEcDate(emp.endEc) : "Amma Hojjechaa Jira";
-
       document.getElementById("profileDetails").innerHTML = `
-        <div class="profile-row"><strong>1. Maqaa Guutuu:</strong> ${escapeHtml(emp.fullName)}</div>
-        <div class="profile-row"><strong>2. Saala:</strong> ${escapeHtml(emp.gender)}</div>
-        <div class="profile-row"><strong>3. Bakka Dhalootaa:</strong> Godina: <strong>${escapeHtml(bp.godina || "-")}</strong> | Aanaa: <strong>${escapeHtml(bp.aanaa || "-")}</strong> | Ganda: <strong>${escapeHtml(bp.ganda || "-")}</strong></div>
-        <div class="profile-row"><strong>4. Bara Dhalootaa (EC):</strong> ${formatEcDate(emp.birthEc)}</div>
-        <div class="profile-row"><strong>5. Sadarkaa Barnootaa:</strong> ${escapeHtml(emp.educationLevel)}</div>
-        <div class="profile-row"><strong>6. Gosa Barnootaa:</strong> ${escapeHtml(emp.fieldOfStudy)}</div>
-        <div class="profile-row"><strong>7. Lakk. Sooromaa:</strong> ${escapeHtml(emp.pensionNo || "-")}</div>
-        <div class="profile-row"><strong>8. Lakk. Eenyummaa Gita Hojii:</strong> ${escapeHtml(emp.jobCode || "-")}</div>
-        <div class="profile-row"><strong>9. Sadarkaa Gita Hojii:</strong> ${escapeHtml(emp.jobGrade)}</div>
-        <div class="profile-row"><strong>10. Gahee Hojii:</strong> ${escapeHtml(emp.role)}</div>
-        <div class="profile-row"><strong>11. Miindaa:</strong> ${Number(emp.salary).toLocaleString()} Birr</div>
-        <div class="profile-row"><strong>12. Guyyaa Hojii Itti Eegale (EC):</strong> ${formatEcDate(emp.startEc)}</div>
-        <div class="profile-row"><strong>13. Guyyaa Xumuraa (EC):</strong> ${endText}</div>
-        <div class="profile-row"><strong>14. Muuxannoo Hojii (EC):</strong> <strong>${exp}</strong></div>
+        <div class="profile-row"><strong>Maqaa:</strong> ${escapeHtml(emp.fullName)}</div>
+        <div class="profile-row"><strong>Saala:</strong> ${escapeHtml(emp.gender)}</div>
+        <div class="profile-row"><strong>Bakka Dhalootaa:</strong> ${escapeHtml(bp.godina)} / ${escapeHtml(bp.aanaa)} / ${escapeHtml(bp.ganda)}</div>
+        <div class="profile-row"><strong>Gahee:</strong> ${escapeHtml(emp.role)}</div>
+        <div class="profile-row"><strong>Muuxannoo:</strong> <strong>${exp}</strong></div>
       `;
       document.getElementById("profileModal").style.display = "flex";
     }
 
-    function closeProfileModal() {
-      document.getElementById("profileModal").style.display = "none";
+    function closeProfileModal() { document.getElementById("profileModal").style.display = "none"; }
+
+    function debouncedRenderTable() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { renderTable(); }, 150);
+    }
+
+    function clearSearch() {
+      clearTimeout(searchTimer);
+      const inp = document.getElementById("searchInput");
+      if (inp) { inp.value = ""; inp.focus(); }
+      renderTable();
+    }
+
+    function matchesSearch(emp, q) {
+      if (!q) return true;
+      const bp = getBirthParts(emp);
+      const expStr = formatExperience(calcEcDuration(emp.startEc, emp.endEc));
+      const haystack = [
+        emp.fullName, emp.gender, bp.godina, bp.aanaa, bp.ganda,
+        formatEcDate(emp.birthEc), emp.educationLevel, emp.fieldOfStudy,
+        emp.pensionNo, emp.jobCode, emp.jobGrade, emp.role,
+        String(emp.salary ?? ""), expStr
+      ].join(" ").toLowerCase();
+      return haystack.includes(q);
     }
 
     function renderTable() {
-      const allEmployees = getEmployees();
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       const tbody = document.getElementById("employeeTableBody");
       const admin = isAdmin();
-
-      document.getElementById("empCount").textContent = allEmployees.length;
-
-      const filtered = allEmployees.filter(emp => {
-        if (!q) return true;
-        const bp = getBirthParts(emp);
-        return (
-          (emp.fullName || "").toLowerCase().includes(q) ||
-          (bp.godina || "").toLowerCase().includes(q) ||
-          (bp.aanaa || "").toLowerCase().includes(q) ||
-          (bp.ganda || "").toLowerCase().includes(q) ||
-          (emp.educationLevel || "").toLowerCase().includes(q) ||
-          (emp.fieldOfStudy || "").toLowerCase().includes(q) ||
-          (emp.pensionNo || "").toLowerCase().includes(q) ||
-          (emp.jobCode || "").toLowerCase().includes(q) ||
-          (emp.jobGrade || "").toLowerCase().includes(q) ||
-          (emp.role || "").toLowerCase().includes(q)
-        );
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="16" class="empty">Galmeen barbaadame hin argamne.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((emp, index) => {
+      const all = getEmployees();
+      document.getElementById("empCount").textContent = all.length;
+      const filtered = all.filter(emp => matchesSearch(emp, q));
+      if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="16" class="empty">Galmeen hin argamne.</td></tr>`; return; }
+      tbody.innerHTML = filtered.map((emp, idx) => {
         const bp = getBirthParts(emp);
         const expStr = formatExperience(calcEcDuration(emp.startEc, emp.endEc));
-        const adminActions = admin
-          ? `
-            <button class="action-btn btn-edit" onclick="editEmployee('${emp.id}')">Edit</button>
-            <button class="action-btn btn-delete" onclick="deleteEmployee('${emp.id}')">Delete</button>
-          `
-          : "";
-
-        return `
-          <tr>
-            <td>${index + 1}</td>
-            <td><strong>${escapeHtml(emp.fullName)}</strong></td>
-            <td>${escapeHtml(emp.gender)}</td>
-            <td>${escapeHtml(bp.godina || "-")}</td>
-            <td>${escapeHtml(bp.aanaa || "-")}</td>
-            <td>${escapeHtml(bp.ganda || "-")}</td>
-            <td>${formatEcDate(emp.birthEc)}</td>
-            <td>${escapeHtml(emp.educationLevel)}</td>
-            <td>${escapeHtml(emp.fieldOfStudy)}</td>
-            <td>${escapeHtml(emp.pensionNo || "-")}</td>
-            <td>${escapeHtml(emp.jobCode || "-")}</td>
-            <td>${escapeHtml(emp.jobGrade)}</td>
-            <td>${escapeHtml(emp.role)}</td>
-            <td>${Number(emp.salary).toLocaleString()} Birr</td>
-            <td>${expStr}</td>
-            <td class="no-print">
-              <div class="btn-row">
-                <button class="action-btn btn-view" onclick="viewProfile('${emp.id}')">Ilaali</button>
-                ${adminActions}
-              </div>
-            </td>
-          </tr>
-        `;
+        return `<tr><td>${idx+1}</td><td><strong>${escapeHtml(emp.fullName)}</strong></td><td>${escapeHtml(emp.gender)}</td><td>${escapeHtml(bp.godina||"-")}</td><td>${escapeHtml(bp.aanaa||"-")}</td><td>${escapeHtml(bp.ganda||"-")}</td><td>${formatEcDate(emp.birthEc)}</td><td>${escapeHtml(emp.educationLevel)}</td><td>${escapeHtml(emp.fieldOfStudy)}</td><td>${escapeHtml(emp.pensionNo||"-")}</td><td>${escapeHtml(emp.jobCode||"-")}</td><td>${escapeHtml(emp.jobGrade)}</td><td>${escapeHtml(emp.role)}</td><td>${Number(emp.salary||0).toLocaleString()} Birr</td><td>${expStr}</td><td class="no-print"><div class="btn-row"><button class="action-btn btn-view" onclick="viewProfile('${emp.id}')">Ilaali</button>${admin?`<button class="action-btn btn-edit" onclick="editEmployee('${emp.id}')">Edit</button><button class="action-btn btn-delete" onclick="deleteEmployee('${emp.id}')">Delete</button>`:""}</div></td></tr>`;
       }).join("");
     }
 
     function exportToCsv() {
-      const list = getEmployees();
-      if (list.length === 0) {
-        alert("Excel (CSV) irratti baasuuf hojjetaan galmaa'e hin jiru.");
-        return;
-      }
-
-      const headers = [
-        "Lak.", "Maqaa Guutuu", "Saala",
-        "Bakka Dhalootaa - Godina", "Bakka Dhalootaa - Aanaa", "Bakka Dhalootaa - Ganda",
-        "Bara Dhalootaa (EC)", "Sadarkaa Barnootaa", "Gosa Barnootaa",
-        "Lakk. Sooromaa", "Lakk. Eenyummaa Gita Hojii", "Sadarkaa Gita Hojii",
-        "Gahee Hojii", "Miindaa (Birr)", "Guyyaa Jalqabaa (EC)",
-        "Guyyaa Xumuraa (EC)", "Muuxannoo Hojii (EC)"
-      ];
-
-      const rows = list.map((emp, i) => {
-        const bp = getBirthParts(emp);
-        const exp = formatExperience(calcEcDuration(emp.startEc, emp.endEc));
-        const endStr = emp.endEc ? formatEcDate(emp.endEc) : "Amma Hojjechaa Jira";
-        return [
-          i + 1,
-          emp.fullName,
-          emp.gender,
-          bp.godina,
-          bp.aanaa,
-          bp.ganda,
-          formatEcDate(emp.birthEc),
-          emp.educationLevel,
-          emp.fieldOfStudy,
-          emp.pensionNo || "",
-          emp.jobCode || "",
-          emp.jobGrade,
-          emp.role,
-          emp.salary,
-          formatEcDate(emp.startEc),
-          endStr,
-          exp
-        ];
-      });
-
-      const csvContent = "\uFEFF" + [headers, ...rows]
-        .map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-        .join("\n");
-
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+      const rows = getEmployees().map((e, i) => [i+1, e.fullName, e.gender, e.role, formatExperience(calcEcDuration(e.startEc, e.endEc))]);
+      const csv = "\uFEFF" + [["Lak.","Maqaa","Saala","Gahee","Muuxannoo"], ...rows].map(r => r.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "Pirofaayilii_Hojjettootaa_EC.csv";
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "Pirofaayilii_Saasiggaa_EC.csv";
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     function exportBackupJson() {
-      if (!isAdmin()) {
-        alert("Backup baasuu kan danda'u Admin qofa dha.");
-        return;
-      }
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        settings: currentSettings,
-        employees: getEmployees()
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "HR_Backup_EC.json";
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ settings: currentSettings, employees: getEmployees() }, null, 2)], { type: "application/json" }));
+      a.download = "HR_Backup_Saasiggaa_EC.json";
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     function importBackupJson(event) {
-      if (!isAdmin()) {
-        alert("Restore gochuu kan danda'u Admin qofa dha.");
-        event.target.value = "";
-        return;
-      }
       const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          const batch = db.batch();
-
-          if (Array.isArray(parsed.employees)) {
-            parsed.employees.forEach((emp, idx) => {
-              const docId = String(emp.id || (Date.now() + idx));
-              const { id, ...rest } = emp;
-              batch.set(db.collection(EMPLOYEES_COL).doc(docId), rest, { merge: true });
-            });
-          }
-
-          if (parsed.settings) {
-            batch.set(SETTINGS_DOC, {
-              officeName: parsed.settings.officeName || "Maqaa Waajjirichaa",
-              appName: parsed.settings.appName || "Sirna Pirofaayilii Humna Namaa",
-              logoDataUrl: parsed.settings.logoDataUrl || ""
-            }, { merge: true });
-          }
-
-          await batch.commit();
-          setStatus("Backup (JSON) Firestore irratti milkaa'inaan deebifameera.");
-        } catch (err) {
-          alert("Faayilli JSON kun sirrii miti ykn dogoggora qaba.");
-        }
+      if (!file || !isAdmin()) return;
+      const r = new FileReader();
+      r.onload = async e => {
+        const parsed = JSON.parse(e.target.result);
+        const batch = db.batch();
+        (parsed.employees || []).forEach((emp, i) => {
+          const { id, ...rest } = emp;
+          batch.set(db.collection(EMPLOYEES_COL).doc(String(id || (Date.now() + i))), rest, { merge: true });
+        });
+        await batch.commit();
+        setStatus("Restore xumurameera.");
       };
-      reader.readAsText(file);
-      event.target.value = "";
+      r.readAsText(file);
     }
 
     populateMonthSelects();
+    applySettings();
 
     auth.onAuthStateChanged(async (user) => {
       if (user) {
+        pendingFirebaseUser = user;
         setSessionData(buildInitialSessionUser(user));
-        await openApp(user);
+        if (splashDone) await openApp(user);
       } else {
+        pendingFirebaseUser = null;
         detachListeners();
         clearSessionData();
         document.getElementById("appContent").style.display = "none";
-        document.getElementById("loginGate").style.display = "flex";
+        if (splashDone) document.getElementById("loginGate").style.display = "flex";
       }
     });
+
+    setTimeout(() => { splashDone = true; finishSplashRouting(); }, 3000);
+    setTimeout(() => { forceCloseSplash(); }, 3800);
   </script>
 </body>
 </html>
