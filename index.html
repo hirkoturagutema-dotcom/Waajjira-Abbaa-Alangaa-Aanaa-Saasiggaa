@@ -600,12 +600,12 @@
       <div class="login-form-wrap">
         <div class="login-sub">Pirofaayilii humna namaa waajjiraa seenuuf Email fi Password galchi.</div>
 
-        <form id="loginForm" onsubmit="submitLogin(event)">
+        <form id="loginForm" onsubmit="submitLogin(event)" autocomplete="off">
           <label>Email</label>
-          <input type="email" id="authEmail" placeholder="Fkn: hirkooturaa8@gmail.com" required autocomplete="username">
+          <input type="email" id="authEmail" placeholder="Email galchi" required autocomplete="off">
 
           <label>Password</label>
-          <input type="password" id="authPass" placeholder="Password galchi" required autocomplete="current-password">
+          <input type="password" id="authPass" placeholder="Password galchi" required autocomplete="new-password">
 
           <button type="submit" class="primary" id="loginSubmitBtn">Seeni (Login)</button>
           <div class="login-err" id="authError">Email ykn Password dogoggora dha!</div>
@@ -619,7 +619,7 @@
     <div class="container">
       <div class="welcome-banner">
         <div class="welcome-text">
-          ★ PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA ★
+          ? PIROFAAYILII HOJJITTOOTA WAAJJIRA ABBAA ALANGAA AANAA SAASIGGAA ?
         </div>
       </div>
 
@@ -1035,6 +1035,7 @@
       const err = document.getElementById("authError");
       const btn = document.getElementById("loginSubmitBtn");
       err.style.display = "none";
+      err.textContent = "";
       btn.disabled = true;
       btn.textContent = "Seenaa jira...";
       try {
@@ -1058,11 +1059,27 @@
       if (unsubUsers) { unsubUsers(); unsubUsers = null; }
     }
 
+    function clearLoginInputs() {
+      const form = document.getElementById("loginForm");
+      if (form) form.reset();
+      const emailInp = document.getElementById("authEmail");
+      const passInp = document.getElementById("authPass");
+      const errBox = document.getElementById("authError");
+      if (emailInp) emailInp.value = "";
+      if (passInp) passInp.value = "";
+      if (errBox) {
+        errBox.style.display = "none";
+        errBox.textContent = "";
+      }
+    }
+
     function logoutSystem() {
       detachListeners();
       clearSessionData();
       pendingFirebaseUser = null;
+      clearLoginInputs();
       auth.signOut().finally(() => {
+        clearLoginInputs();
         document.getElementById("appContent").style.display = "none";
         document.getElementById("loginGate").style.display = "flex";
       });
@@ -1451,6 +1468,7 @@
         pendingFirebaseUser = null;
         detachListeners();
         clearSessionData();
+        clearLoginInputs();
         document.getElementById("appContent").style.display = "none";
         if (splashDone) document.getElementById("loginGate").style.display = "flex";
       }
@@ -1461,3 +1479,4 @@
   </script>
 </body>
 </html>
+
